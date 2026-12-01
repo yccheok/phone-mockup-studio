@@ -749,12 +749,9 @@
                     // black.002 is the front black surround; its only VISIBLE part is the Dynamic Island pill (the
                     // rest sits behind the screen/glass). By default it's lit + tone-mapped, rendering light gray —
                     // lock it to the same flat unlit deep black as the 15 Pro Max island.
-                    // Frame/rails/back: real "Cosmic Orange" = anodized aluminium — a DEEP saturated orange with a
-                    // fine bead-blasted micro-sparkle and a soft metallic sheen (bright on the frame edges/chamfers,
-                    // matte on the flat back). The scene light rig is bright, so metallic surfaces wash pale — the
-                    // base colors are deliberately deep/burnt so they land on cosmic orange after the wash. High
-                    // roughness on the flat panels stops the front light forming a hotspot (the Apple logo shares
-                    // basecolor.001, so a low-roughness frame lit the logo as a bright blob).
+                    // Frame/rails/back: matte anodized black ("Space Black") aluminium — deep black base colors
+                    // tuned for the bright studio light rig so surfaces stay rich black with subtle metallic sheen
+                    // on the rails/chamfers and a smooth matte finish on the flat back panels.
                     tweaks: {
                         "black.002": {
                             color: 0x000000,
@@ -767,7 +764,7 @@
                         },
                         // Frame face: visible sandblast grain; high roughness (the flat area shouldn't hotspot).
                         "basecolor.001": {
-                            color: 0xac3d04,
+                            color: 0x1c1c1e,
                             metalness: 0.55,
                             roughness: 0.8,
                             envMapIntensity: 0.42,
@@ -777,40 +774,39 @@
                         // back panel + fine grain, so it reads as a subtle recessed logo. polygonOffset pulls it
                         // forward so it wins the depth test against the back panel (Material.005) — no z-fight streaks.
                         logo_face: {
-                            color: 0x9d3804,
+                            color: 0x121214,
                             metalness: 0.4,
                             roughness: 0.88,
-                            envMapIntensity: 0.28,
+                            envMapIntensity: 0.25,
                             anodized: { repeat: [40, 55], normalScale: 0.03, fine: true },
                             polygonOffset: true,
                             polygonOffsetFactor: -4,
                             polygonOffsetUnits: -4,
                         },
-                        // Side rails/chamfers + camera lens rings (shared material): grainy anodized finish to match
-                        // the body — low-ish metalness + high roughness so the rings read as sandblasted, not shiny
-                        // metal (per request: lens should adopt the grain texture, not a mirror-metal ring).
+                        // Side rails/chamfers + camera lens rings (shared material): grainy anodized black finish to
+                        // match the body with a subtle metallic edge sheen.
                         "metalframe.002": {
-                            color: 0xa83a02,
-                            metalness: 0.5,
-                            roughness: 0.82,
-                            envMapIntensity: 0.35,
+                            color: 0x18181a,
+                            metalness: 0.55,
+                            roughness: 0.78,
+                            envMapIntensity: 0.42,
                             anodized: { repeat: [40, 40], normalScale: 0.16 },
                         },
                         // Back panels use the FINE-only grain (no coarse octave) so the big flat area stays smooth
-                        // and even. Color is the base cosmic orange lightened ~1.1x (the logo container).
+                        // and even — slightly lighter matte charcoal-black for clean separation from the frame/lenses.
                         "backpanel.001": {
-                            color: 0xbd4304,
-                            metalness: 0.5,
+                            color: 0x222224,
+                            metalness: 0.45,
                             roughness: 0.82,
-                            envMapIntensity: 0.35,
+                            envMapIntensity: 0.32,
                             anodized: { repeat: [40, 55], normalScale: 0.05, fine: true },
                         },
-                        // Big flat back panel (the Apple-logo container): subtle FINE grain + matte satin, ~1.1x lighter.
+                        // Big flat back panel (the Apple-logo container): subtle FINE grain + matte satin black.
                         "Material.005": {
-                            color: 0xbd4304,
-                            metalness: 0.5,
+                            color: 0x222224,
+                            metalness: 0.45,
                             roughness: 0.82,
-                            envMapIntensity: 0.35,
+                            envMapIntensity: 0.32,
                             anodized: { repeat: [40, 55], normalScale: 0.05, fine: true },
                         },
                     },
