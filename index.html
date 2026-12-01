@@ -749,9 +749,8 @@
                     // black.002 is the front black surround; its only VISIBLE part is the Dynamic Island pill (the
                     // rest sits behind the screen/glass). By default it's lit + tone-mapped, rendering light gray —
                     // lock it to the same flat unlit deep black as the 15 Pro Max island.
-                    // Frame/rails/back: matte anodized black ("Space Black") aluminium — deep black base colors
-                    // tuned for the bright studio light rig so surfaces stay rich black with subtle metallic sheen
-                    // on the rails/chamfers and a smooth matte finish on the flat back panels.
+                    // Frame/rails/back: Apple iPhone 17 Black swatch (#353839) applied to the anodized aluminium
+                    // body, rails, and matte back panels (with a slightly darker Apple logo for subtle contrast).
                     tweaks: {
                         "black.002": {
                             color: 0x000000,
@@ -764,7 +763,7 @@
                         },
                         // Frame face: visible sandblast grain; high roughness (the flat area shouldn't hotspot).
                         "basecolor.001": {
-                            color: 0x1c1c1e,
+                            color: 0x353839,
                             metalness: 0.55,
                             roughness: 0.8,
                             envMapIntensity: 0.42,
@@ -774,7 +773,7 @@
                         // back panel + fine grain, so it reads as a subtle recessed logo. polygonOffset pulls it
                         // forward so it wins the depth test against the back panel (Material.005) — no z-fight streaks.
                         logo_face: {
-                            color: 0x121214,
+                            color: 0x2a2d2e,
                             metalness: 0.4,
                             roughness: 0.88,
                             envMapIntensity: 0.25,
@@ -783,27 +782,25 @@
                             polygonOffsetFactor: -4,
                             polygonOffsetUnits: -4,
                         },
-                        // Side rails/chamfers + camera lens rings (shared material): grainy anodized black finish to
-                        // match the body with a subtle metallic edge sheen.
+                        // Side rails/chamfers + camera lens rings (shared material): grainy anodized finish matching #353839.
                         "metalframe.002": {
-                            color: 0x18181a,
+                            color: 0x353839,
                             metalness: 0.55,
                             roughness: 0.78,
                             envMapIntensity: 0.42,
                             anodized: { repeat: [40, 40], normalScale: 0.16 },
                         },
-                        // Back panels use the FINE-only grain (no coarse octave) so the big flat area stays smooth
-                        // and even — slightly lighter matte charcoal-black for clean separation from the frame/lenses.
+                        // Back panels use the FINE-only grain (no coarse octave) so the big flat area stays smooth.
                         "backpanel.001": {
-                            color: 0x222224,
+                            color: 0x353839,
                             metalness: 0.45,
                             roughness: 0.82,
                             envMapIntensity: 0.32,
                             anodized: { repeat: [40, 55], normalScale: 0.05, fine: true },
                         },
-                        // Big flat back panel (the Apple-logo container): subtle FINE grain + matte satin black.
+                        // Big flat back panel (the Apple-logo container): subtle FINE grain + matte satin.
                         "Material.005": {
-                            color: 0x222224,
+                            color: 0x353839,
                             metalness: 0.45,
                             roughness: 0.82,
                             envMapIntensity: 0.32,
