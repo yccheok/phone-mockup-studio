@@ -986,7 +986,11 @@
                     },
                 },
             ];
-            let currentModel = MODELS[0];
+            const DEFAULT_MODEL_INDEX = Math.max(
+                0,
+                MODELS.findIndex((m) => m.id === "ip17promax"),
+            );
+            let currentModel = MODELS[DEFAULT_MODEL_INDEX];
             const EMBEDDED_MODELS = null; // standalone build replaces this with {id: base64, ...}
 
             // --- i18n ---
@@ -3056,6 +3060,7 @@
                 opt.textContent = m.label;
                 modelSelect.appendChild(opt);
             });
+            modelSelect.value = DEFAULT_MODEL_INDEX;
             modelSelect.onchange = () =>
                 loadModelCfg(MODELS[+modelSelect.value]);
 
@@ -3086,9 +3091,9 @@
             bootImg.crossOrigin = "anonymous";
             bootImg.onload = () => {
                 lastShotImg = toPortraitSource(bootImg);
-                loadModelCfg(MODELS[0]);
+                loadModelCfg(MODELS[DEFAULT_MODEL_INDEX]);
             };
-            bootImg.onerror = () => loadModelCfg(MODELS[0]); // missing default → boot with model wallpaper
+            bootImg.onerror = () => loadModelCfg(MODELS[DEFAULT_MODEL_INDEX]); // missing default → boot with model wallpaper
             bootImg.src = DEFAULT_SHOT_URL;
 
             // PWA service worker: enables install + offline. Only over http(s) (skips the file:// standalone).
